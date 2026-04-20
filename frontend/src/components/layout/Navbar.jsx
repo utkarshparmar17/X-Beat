@@ -1,7 +1,7 @@
 import React, { useState, useRef, useEffect } from "react";
 import { IoSearchSharp, IoCartOutline, IoMenu } from "react-icons/io5";
 import { GrUserManager } from "react-icons/gr";
-import { Link } from "react-router-dom";
+import { Link, useNavigate, useLocation } from "react-router-dom";
 import { useSelector } from "react-redux";
 import SearchOverlay from "../common/SearchOverlay";
 import Tooltip from "../common/Tooltip";
@@ -9,6 +9,17 @@ import ProductAPI from "../../api/ProductAPI"; // ✅ FIXED PATH
 
 function Navbar({ toggleSidebar }) {
   const cart = useSelector((state) => state.cart.cart);
+  const navigate = useNavigate();
+  const location = useLocation();
+
+  const [user, setUser] = useState(() => {
+    try {
+      const saved = localStorage.getItem("user");
+      return saved ? JSON.parse(saved) : null;
+    } catch {
+      return null;
+    }
+  });
 
   const [showDropdown, setShowDropdown] = useState(false);
   const [openSearch, setOpenSearch] = useState(false);
@@ -35,6 +46,14 @@ function Navbar({ toggleSidebar }) {
     loadProducts();
   }, []);
 
+  const handleLogout = () => {
+    localStorage.removeItem("token");
+    localStorage.removeItem("user");
+    setUser(null);
+    setShowDropdown(false);
+    navigate("/");
+  };
+
   /* ---------- CLOSE DROPDOWNS ---------- */
   useEffect(() => {
     const handler = (e) => {
@@ -50,6 +69,22 @@ function Navbar({ toggleSidebar }) {
     };
     document.addEventListener("mousedown", handler);
     return () => document.removeEventListener("mousedown", handler);
+  }, []);
+
+  /* ---------- AUTOFILL CURRENT USER ---------- */
+  useEffect(() => {
+    const saved = localStorage.getItem("user");
+    setUser(saved ? JSON.parse(saved) : null);
+  }, [location.pathname]);
+
+  useEffect(() => {
+    const onStorage = () => {
+      const saved = localStorage.getItem("user");
+      setUser(saved ? JSON.parse(saved) : null);
+    };
+    window.addEventListener("storage", onStorage);
+
+    return () => window.removeEventListener("storage", onStorage);
   }, []);
 
   /* ---------- AUTO FOCUS ---------- */
@@ -192,29 +227,57 @@ function Navbar({ toggleSidebar }) {
 
               {showDropdown && (
                 <div className="absolute right-0 top-full mt-3 w-72 bg-[#111] border border-zinc-800 shadow-2xl z-50 rounded-sm overflow-hidden">
-                  
-                  {/* HEADER */}
                   <div className="p-6 border-b border-zinc-800">
-                    <h3 className="text-base font-bold text-white mb-1">Hello!</h3>
-                    <p className="text-xs text-zinc-500 mb-4">Access account and manage orders</p>
-                    
-                    <Link 
-                      to="/login"
-                      onClick={() => setShowDropdown(false)}
-                      className="block w-fit px-5 py-2 border border-zinc-600 text-sm font-bold text-white uppercase hover:border-red-600 hover:text-red-500 transition-colors"
-                    >
-                      Login / Signup
-                    </Link>
+                    <h3 className="text-base font-bold text-white mb-1">
+                      {user ? `Hello ${user.name}` : "Hello!"}
+                    </h3>
+                    <p className="text-xs text-zinc-500 mb-4">
+                      {user ? "Manage your account" : "Access account and manage orders"}
+                    </p>
+
+                    {user ? (
+                      <button
+                        onClick={handleLogout}
+                        className="block w-full text-center px-5 py-2 border border-red-500 text-sm font-bold text-white uppercase bg-red-600 hover:bg-red-700 transition-colors"
+                      >
+                        Logout
+                      </button>
+                    ) : (
+                      <div className="grid grid-cols-2 gap-2">
+                        <Link
+                          to="/login"
+                          onClick={() => setShowDropdown(false)}
+                          className="text-center px-3 py-2 border border-zinc-600 text-sm font-bold text-white uppercase hover:border-red-600 hover:text-red-500 transition-colors"
+                        >
+                          Login
+                        </Link>
+                        <Link
+                          to="/signup"
+                          onClick={() => setShowDropdown(false)}
+                          className="text-center px-3 py-2 border border-zinc-600 text-sm font-bold text-white uppercase hover:border-red-600 hover:text-red-500 transition-colors"
+                        >
+                          Signup
+                        </Link>
+                      </div>
+                    )}
                   </div>
 
-                  {/* MENU LINKS */}
                   <div className="py-2">
+                    {user?.isAdmin && (
+                      <Link
+                        to="/admin"
+                        onClick={() => setShowDropdown(false)}
+                        className="block px-6 py-2.5 text-sm text-red-500 hover:text-red-400 hover:bg-zinc-900 transition-colors font-semibold"
+                      >
+                        Admin Panel
+                      </Link>
+                    )}
                     {[
                       { label: "Orders", path: "/orders" },
                       { label: "Wishlist", path: "/wishlist" },
                       { label: "Gift Cards", path: "/gift-cards" },
                       { label: "Saved Cards", path: "/profile" },
-                      { label: "Saved Addresses", path: "/profile" },
+                      { label: "Saved Addresses", path: "/profile#address" },
                     ].map((item) => (
                       <Link
                         key={item.label}

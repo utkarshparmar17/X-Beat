@@ -1,4 +1,5 @@
 import React from 'react';
+import { Link } from 'react-router-dom';
 import FooterPageLayout from '../../components/layout/FooterPageLayout';
 
 const Affiliates = () => {
@@ -30,9 +31,12 @@ const Affiliates = () => {
       </div>
 
       <div className="mt-12 text-center">
-        <button className="bg-red-600 hover:bg-red-700 text-white font-bold py-4 px-10 rounded uppercase tracking-widest transition-colors">
-            Become an Affiliate
-        </button>
+        <Link
+          to="/affiliate-signup"
+          className="bg-red-600 hover:bg-red-700 text-white font-bold py-4 px-10 rounded uppercase tracking-widest transition-colors inline-block"
+        >
+          Become an Affiliate
+        </Link>
       </div>
     </FooterPageLayout>
   );

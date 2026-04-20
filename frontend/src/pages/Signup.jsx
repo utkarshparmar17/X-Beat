@@ -1,74 +1,103 @@
-import React, { useState } from 'react';
-import { Link, useNavigate } from 'react-router-dom';
+import React, { useState } from "react";
+import { useNavigate } from "react-router-dom";
+import { signup, googleAuthUrl } from "../API/AuthAPI";
 
-const Signup = () => {
-  const [formData, setFormData] = useState({ name: '', email: '', password: '' });
+function Signup() {
   const navigate = useNavigate();
+  const [name, setName] = useState("");
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
+  const [address, setAddress] = useState("");
+  const [error, setError] = useState("");
+  const [loading, setLoading] = useState(false);
 
-  const handleSignup = (e) => {
-    e.preventDefault();
-    // Signup logic here
-    navigate('/login');
+  const handleSubmit = async (event) => {
+    event.preventDefault();
+    setError("");
+    setLoading(true);
+
+    try {
+      await signup({ name, email, password, address });
+      navigate("/login");
+    } catch (err) {
+      setError(err.response?.data?.message || "Signup failed");
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  const handleGoogleSignIn = () => {
+    window.location.href = googleAuthUrl;
   };
 
   return (
-    <div className="min-h-screen bg-[#0e0e0e] text-white flex items-center justify-center px-4 font-sans">
-      <div className="max-w-md w-full bg-[#161616] p-8 rounded-sm border border-zinc-800 shadow-2xl">
-        <div className="text-center mb-10">
-          <h2 className="text-3xl font-black tracking-tighter mb-2 italic">X-BEAT</h2>
-          <p className="text-zinc-500 text-xs uppercase tracking-widest font-bold">Join X-Beat</p>
-        </div>
-
-        <form onSubmit={handleSignup} className="space-y-5">
-          <div>
-            <label className="block text-[10px] uppercase tracking-[0.2em] text-zinc-500 mb-2 font-bold">Full Name</label>
-            <input 
-              type="text" 
-              required
-              className="w-full bg-black border border-zinc-800 p-4 rounded-sm outline-none focus:border-red-600 transition-colors text-sm"
-              placeholder="John Doe"
-              onChange={(e) => setFormData({...formData, name: e.target.value})}
-            />
-          </div>
-
-          <div>
-            <label className="block text-[10px] uppercase tracking-[0.2em] text-zinc-500 mb-2 font-bold">Email Address</label>
-            <input 
-              type="email" 
-              required
-              className="w-full bg-black border border-zinc-800 p-4 rounded-sm outline-none focus:border-red-600 transition-colors text-sm"
-              placeholder="email@example.com"
-              onChange={(e) => setFormData({...formData, email: e.target.value})}
-            />
-          </div>
-
-          <div>
-            <label className="block text-[10px] uppercase tracking-[0.2em] text-zinc-500 mb-2 font-bold">Password</label>
-            <input 
-              type="password" 
-              required
-              className="w-full bg-black border border-zinc-800 p-4 rounded-sm outline-none focus:border-red-600 transition-colors text-sm"
-              placeholder="Create Password"
-              onChange={(e) => setFormData({...formData, password: e.target.value})}
-            />
-          </div>
-
-          <button 
-            type="submit" 
-            className="w-full bg-red-600 hover:bg-red-700 text-white font-bold py-4 rounded-sm transition-all uppercase tracking-widest text-xs mt-6"
+    <div className="min-h-screen bg-[#0b0b0b] px-4 py-20 text-white flex items-center justify-center">
+      <div className="w-full max-w-md bg-[#161616] border border-zinc-800 rounded-md p-8 shadow-lg">
+        <h2 className="text-2xl font-bold mb-4">Signup</h2>
+        <form onSubmit={handleSubmit} className="space-y-4">
+          <input
+            type="text"
+            placeholder="Name"
+            value={name}
+            onChange={(e) => setName(e.target.value)}
+            className="w-full p-3 rounded bg-[#0f0f0f] border border-zinc-700 outline-none focus:border-red-500"
+            required
+          />
+          <input
+            type="email"
+            placeholder="Email"
+            value={email}
+            onChange={(e) => setEmail(e.target.value)}
+            className="w-full p-3 rounded bg-[#0f0f0f] border border-zinc-700 outline-none focus:border-red-500"
+            required
+          />
+          <input
+            type="password"
+            placeholder="Password"
+            value={password}
+            onChange={(e) => setPassword(e.target.value)}
+            className="w-full p-3 rounded bg-[#0f0f0f] border border-zinc-700 outline-none focus:border-red-500"
+            required
+          />
+          <input
+            type="text"
+            placeholder="Address"
+            value={address}
+            onChange={(e) => setAddress(e.target.value)}
+            className="w-full p-3 rounded bg-[#0f0f0f] border border-zinc-700 outline-none focus:border-red-500"
+          />
+          {error && <p className="text-sm text-red-400">{error}</p>}
+          <button
+            type="submit"
+            className="w-full py-3 font-bold bg-red-600 rounded hover:bg-red-700 transition"
+            disabled={loading}
           >
-            Create Account
+            {loading ? "Signing up..." : "Sign up"}
           </button>
         </form>
 
-        <div className="mt-8 pt-6 border-t border-zinc-800 text-center">
-          <p className="text-zinc-500 text-sm">
-            Already have an account? <Link to="/login" className="text-red-600 font-bold hover:underline ml-1">Login</Link>
+        <div className="mt-6 text-center">
+          <p className="text-zinc-400 text-sm">Or continue with</p>
+          <button
+            type="button"
+            onClick={handleGoogleSignIn}
+            className="mt-3 w-full py-2 bg-blue-500 hover:bg-blue-600 rounded-md font-semibold"
+          >
+            Google
+          </button>
+          <p className="text-zinc-400 text-sm mt-3">
+            Already registered?{' '}
+            <button
+              onClick={() => navigate('/login')}
+              className="text-red-500 hover:underline"
+            >
+              Login
+            </button>
           </p>
         </div>
       </div>
     </div>
   );
-};
+}
 
 export default Signup;

@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from "react";
 import { BrowserRouter, Routes, Route } from "react-router-dom";
+import ProtectedRoute from "./components/common/ProtectedRoute";
 
 // Components
 import Navbar from "./components/layout/Navbar";
@@ -18,10 +19,12 @@ import TopProducts from "./pages/TopProducts";
 import AllProducts from "./pages/AllProducts";
 import ProductDetails from "./pages/ProductDetails";
 import PlaceOrder from "./pages/PlaceOrder";
-import AuthPage from "./pages/AuthPage";
+import Login from "./pages/Login";
+import Signup from "./pages/Signup";
+import LoginSuccess from "./pages/LoginSuccess";
 import GiftCard from "./pages/GiftCard";
 import Wishlist from "./pages/Wishlist";
-import Orders from "./pages/Orders";
+import Success from "./pages/Success";
 
 // Help Pages
 import FAQs from "./pages/footer/FAQs";
@@ -43,6 +46,9 @@ import ContactUs from "./pages/footer/ContactUs";
 import ServiceCentres from "./pages/footer/ServiceCentres";
 import Careers from "./pages/footer/Careers";
 import Affiliates from "./pages/footer/Affiliates";
+import Orders from "./pages/Orders";
+import AffiliateSignup from "./pages/AffiliateSignup";
+import Admin from "./pages/Admin";
 
 // Context
 // Context
@@ -85,20 +91,30 @@ function App() {
       <Routes>
         <Route path="/" element={<Home />} />
         <Route path="/cart" element={<Cart />} />
-        <Route path="/profile" element={<Profile />} />
+<Route
+          path="/profile"
+          element={
+            <ProtectedRoute>
+              <Profile />
+            </ProtectedRoute>
+          }
+        />
 
         <Route path="/top-deals" element={<TopProducts />} />
         <Route path="/all-products" element={<AllProducts />} />
         <Route path="/featured-products" element={<FeaturedProducts />} />
+        <Route path="/orders" element={<Orders />} />
 
         <Route
           path="/product-details/:productId"
           element={<ProductDetails />}
         />
         <Route path="/place-order" element={<PlaceOrder />} />
+        <Route path="/success" element={<Success />} />
 
-        <Route path="/login" element={<AuthPage />} />
-        <Route path="/signup" element={<AuthPage />} />
+        <Route path="/login" element={<Login />} />
+        <Route path="/signup" element={<Signup />} />
+        <Route path="/login-success" element={<LoginSuccess />} />
 
         {/* Help Routes */}
         <Route path="/faqs" element={<FAQs />} />
@@ -120,6 +136,8 @@ function App() {
         <Route path="/service-centers" element={<ServiceCentres />} />
         <Route path="/careers" element={<Careers />} />
         <Route path="/affiliates" element={<Affiliates />} />
+        <Route path="/affiliate-signup" element={<AffiliateSignup />} />
+        <Route path="/admin" element={<Admin />} />
 
         <Route path="/gift-cards" element={<GiftCard />} />
         <Route path="/wishlist" element={<Wishlist />} />

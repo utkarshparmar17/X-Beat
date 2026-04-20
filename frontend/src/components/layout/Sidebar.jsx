@@ -4,11 +4,19 @@ import { IoClose, IoChevronDown, IoChevronUp } from "react-icons/io5";
 import { AiOutlineInfoCircle, AiOutlineFileText, AiOutlineQuestionCircle } from "react-icons/ai";
 
 function Sidebar({ isSidebarOpen, toggleSidebar }) { 
-  // State to track which nested menu is open
+
   const [openSubMenu, setOpenSubMenu] = useState(null);
+
+  // 🔥 GET USER FROM LOCALSTORAGE
+  const user = JSON.parse(localStorage.getItem("user"));
 
   const toggleSubMenu = (menuName) => {
     setOpenSubMenu(openSubMenu === menuName ? null : menuName);
+  };
+
+  const handleLogout = () => {
+    localStorage.removeItem("user");
+    window.location.reload();
   };
 
   const infoItems = [
@@ -39,7 +47,6 @@ function Sidebar({ isSidebarOpen, toggleSidebar }) {
 
   return (
     <>
-      {/* Overlay */}
       {isSidebarOpen && (
         <div 
           className="fixed inset-0 bg-black/80 z-[60] lg:hidden backdrop-blur-sm" 
@@ -47,7 +54,6 @@ function Sidebar({ isSidebarOpen, toggleSidebar }) {
         />
       )}
 
-      {/* Sidebar container */}
       <div 
         className={`fixed top-0 left-0 h-full bg-[#0e0e0e] text-white z-[70] p-8 flex flex-col transition-transform duration-500 ease-in-out border-r border-zinc-900 w-80 lg:hidden
           ${isSidebarOpen ? 'translate-x-0' : '-translate-x-full'} 
@@ -56,42 +62,78 @@ function Sidebar({ isSidebarOpen, toggleSidebar }) {
         {/* Close Button */}
         <button 
           onClick={toggleSidebar} 
-          className="self-end text-3xl text-zinc-500 hover:text-red-600 transition mb-10"
+          className="self-end text-3xl text-zinc-500 hover:text-red-600 mb-6"
         >
           <IoClose />
         </button>
-        
-        <nav className="flex flex-col h-full overflow-y-auto no-scrollbar">
-          <div className="mt-4">
-            <p className="text-[10px] font-black uppercase tracking-[0.3em] text-zinc-600 mb-8 italic">
+
+        {/* 🔥 USER SECTION (NEW) */}
+        <div className="mb-8 border-b border-zinc-800 pb-6">
+          {user ? (
+            <>
+              <h2 className="text-lg font-bold">
+                Hello {user.name}
+              </h2>
+              <p className="text-zinc-400 text-sm mb-3">
+                Manage your orders
+              </p>
+
+              <button
+                onClick={handleLogout}
+                className="text-red-500 text-sm font-bold"
+              >
+                Logout
+              </button>
+            </>
+          ) : (
+            <>
+              <h2 className="text-lg font-bold">
+                Hello!
+              </h2>
+              <p className="text-zinc-400 text-sm mb-3">
+                Access account and manage orders
+              </p>
+
+              <Link to="/login" onClick={toggleSidebar}>
+                <button className="border px-4 py-2 text-sm">
+                  LOGIN / SIGNUP
+                </button>
+              </Link>
+            </>
+          )}
+        </div>
+
+        {/* NAV */}
+        <nav className="flex flex-col h-full overflow-y-auto">
+          <div>
+            <p className="text-[10px] font-black uppercase tracking-[0.3em] text-zinc-600 mb-6 italic">
               Support & Info
             </p>
             
             <div className="space-y-4">
               {infoItems.map((item) => (
-                <div key={item.name} className="flex flex-col">
+                <div key={item.name}>
+
                   {item.subLinks ? (
-                    /* Category with Sub-links */
-                    <div className="group">
+                    <div>
                       <button 
                         onClick={() => toggleSubMenu(item.name)}
-                        className="flex items-center justify-between w-full text-sm font-bold uppercase tracking-widest text-zinc-400 hover:text-white transition-all py-2"
+                        className="flex justify-between w-full text-sm font-bold uppercase text-zinc-400 py-2"
                       >
-                        <div className="flex items-center gap-4">
-                          <span className="text-2xl text-red-600">{item.icon}</span>
+                        <div className="flex gap-3 items-center">
+                          {item.icon}
                           {item.name}
                         </div>
                         {openSubMenu === item.name ? <IoChevronUp /> : <IoChevronDown />}
                       </button>
 
-                      {/* Nested Category Links */}
-                      <div className={`pl-12 space-y-3 overflow-hidden transition-all duration-300 ${openSubMenu === item.name ? 'max-h-60 mt-4 mb-2' : 'max-h-0'}`}>
+                      <div className={`${openSubMenu === item.name ? 'block' : 'hidden'} pl-6`}>
                         {item.subLinks.map((sub) => (
                           <Link
                             key={sub.name}
                             to={sub.path}
                             onClick={toggleSidebar}
-                            className="block text-[11px] font-medium text-zinc-500 hover:text-red-500 transition-colors uppercase tracking-widest"
+                            className="block text-sm text-zinc-500 py-1"
                           >
                             {sub.name}
                           </Link>
@@ -99,23 +141,23 @@ function Sidebar({ isSidebarOpen, toggleSidebar }) {
                       </div>
                     </div>
                   ) : (
-                    /* Standard Single Link */
                     <Link 
                       to={item.path} 
                       onClick={toggleSidebar}
-                      className="flex items-center gap-4 text-sm font-bold uppercase tracking-widest text-zinc-400 hover:text-white transition-all py-2"
+                      className="flex gap-3 items-center text-sm text-zinc-400 py-2"
                     >
-                      <span className="text-2xl text-red-600">{item.icon}</span>
+                      {item.icon}
                       {item.name}
                     </Link>
                   )}
+
                 </div>
               ))}
             </div>
           </div>
 
-          <div className="mt-auto pb-4 pt-10 border-t border-zinc-900">
-            <p className="text-[9px] text-zinc-800 uppercase tracking-widest font-bold">
+          <div className="mt-auto pt-6 border-t border-zinc-900">
+            <p className="text-xs text-zinc-600">
               X-Beat Version 1.0
             </p>
           </div>
