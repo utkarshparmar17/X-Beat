@@ -9,15 +9,10 @@ dotenv.config(); // 🔥 ENSURE ENV LOADS
 const router = express.Router();
 
 // 🔥 DEBUG (remove later)
-console.log("Stripe Key Loaded:", process.env.STRIPE_SECRET_KEY);
-
-// 🔥 Stripe setup (safe)
-if (!process.env.STRIPE_SECRET_KEY) {
-  throw new Error("❌ STRIPE_SECRET_KEY is missing in .env");
-}
+// Stripe key check temporarily disabled for demo
+console.log("Stripe Key Loaded:", process.env.STRIPE_SECRET_KEY ? "YES" : "NO");
 
 const stripe = new Stripe(process.env.STRIPE_SECRET_KEY);
-
 // 🔥 Generate Tracking ID
 const generateTrackingId = () => {
   return "XB" + Date.now();

@@ -9,7 +9,7 @@ async function diagnose() {
   console.log('='.repeat(60));
 
   try {
-    await mongoose.connect(process.env.MONGO_URI || 'mongodb://localhost:27017/x-beat');
+    await mongoose.connect(process.env.MONGO_URI)
     console.log('✅ MongoDB Connection: SUCCESS\n');
 
     const db = mongoose.connection.db;
