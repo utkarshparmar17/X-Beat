@@ -12,7 +12,6 @@ import orderRoutes from './routes/orderRoutes.js';
 import userRoutes from "./routes/userRoutes.js";
 import affiliateRoutes from "./routes/affiliateRoutes.js";
 import analyticsRoutes from "./routes/analyticsRoutes.js";
-import session from "express-session";
 import passport from "passport";
 
 dotenv.config();
