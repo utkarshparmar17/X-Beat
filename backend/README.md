@@ -1,4 +1,4 @@
-# Backend API
+# Backend api
 
 Functional Node.js/Express backend for X-Beat.
 Connected to MongoDB (Default: `xbeat` database).

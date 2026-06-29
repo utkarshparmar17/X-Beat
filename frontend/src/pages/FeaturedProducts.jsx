@@ -2,7 +2,7 @@ import React, { useEffect, useState } from "react";
 import { Swiper, SwiperSlide } from "swiper/react";
 import { Pagination, Autoplay, EffectCoverflow } from "swiper/modules";
 import { Link } from "react-router-dom";
-import ProductAPI from "../api/ProductAPI";
+import Productapi from "../api/Productapi";
 
 import "swiper/css";
 import "swiper/css/pagination";
@@ -15,7 +15,7 @@ function FeaturedProducts() {
   useEffect(() => {
     const loadFeatured = async () => {
       try {
-        const data = await ProductAPI.getProducts({ tag: "featured-product" });
+        const data = await Productapi.getProducts({ tag: "featured-product" });
         setFeaturedProducts(data);
       } catch (err) {
         console.error("Failed to load featured products", err);

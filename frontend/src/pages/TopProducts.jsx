@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
 import { IoArrowForward, IoStar } from "react-icons/io5";
-import ProductAPI from "../api/ProductAPI";
+import Productapi from "../api/Productapi";
 import ProductCard from "../components/product/ProductCard.jsx";
 
 const StarRating = ({ rating }) => (
@@ -31,13 +31,13 @@ function TopProducts() {
         setIsDataLoading(true);
 
         // ✅ ONLY top products (matches your network tab)
-        const data = await ProductAPI.getProducts({
+        const data = await Productapi.getProducts({
           
         });
 
         setAllProducts(data || []);
       } catch (err) {
-        console.error("TopProducts API error:", err);
+        console.error("TopProducts api error:", err);
       } finally {
         setIsDataLoading(false);
       }

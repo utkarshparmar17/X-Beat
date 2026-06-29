@@ -5,7 +5,7 @@ import { Link, useNavigate, useLocation } from "react-router-dom";
 import { useSelector } from "react-redux";
 import SearchOverlay from "../common/SearchOverlay";
 import Tooltip from "../common/Tooltip";
-import ProductAPI from "../../api/ProductAPI"; // ✅ FIXED PATH
+import Productapi from "../../api/Productapi"; // ✅ FIXED PATH
 
 function Navbar({ toggleSidebar }) {
   const cart = useSelector((state) => state.cart.cart);
@@ -37,7 +37,7 @@ function Navbar({ toggleSidebar }) {
   useEffect(() => {
     const loadProducts = async () => {
       try {
-        const data = await ProductAPI.getProducts();
+        const data = await Productapi.getProducts();
         setProducts(data);
       } catch (error) {
         console.error("Failed to fetch products for search:", error);

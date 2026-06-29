@@ -1,9 +1,9 @@
 
 import axios from 'axios';
 
-const testAPI = async () => {
+const testapi = async () => {
     try {
-        console.log("Testing API: http://localhost:5000/api/products");
+        console.log("Testing api: http://localhost:5000/api/products");
         const response = await axios.get('http://localhost:5000/api/products');
 
         if (response.status === 200) {
@@ -17,11 +17,11 @@ const testAPI = async () => {
             console.log("❌ Failed. Status:", response.status);
         }
     } catch (error) {
-        console.error("❌ Error connecting to API:", error.message);
+        console.error("❌ Error connecting to api:", error.message);
         if (error.code === 'ECONNREFUSED') {
             console.log("💡 Hint: Is the backend server running?");
         }
     }
 };
 
-testAPI();
+testapi();

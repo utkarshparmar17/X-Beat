@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
 import { IoIosArrowBack, IoIosArrowForward } from "react-icons/io";
-import ProductAPI from "../../api/ProductAPI";
+import Productapi from "../../api/Productapi";
 
 function HeroSection() {
   const [heroSlides, setHeroSlides] = useState([]);
@@ -14,7 +14,7 @@ function HeroSection() {
   useEffect(() => {
   const loadHero = async () => {
     try {
-      const data = await ProductAPI.getProducts({ tag: "hero-product" }); // Direct API call
+      const data = await Productapi.getProducts({ tag: "hero-product" }); // Direct api call
       setHeroSlides(data);
     } catch (err) {
       console.error("Failed to load hero products", err);

@@ -40,7 +40,7 @@ app.use('/api/affiliates', affiliateRoutes);
 app.use('/api/analytics', analyticsRoutes);
 
 app.get('/', (req, res) => {
-  res.send('API is running...');
+  res.send('api is running...');
 });
 
 const PORT = process.env.PORT || 5000;

@@ -15,7 +15,7 @@ import {
   updateAffiliate,
   deleteAffiliate,
   getAnalytics
-} from '../API/AdminAPI';
+} from '../api/Adminapi';
 
 const Admin = () => {
   const [activeTab, setActiveTab] = useState('dashboard');

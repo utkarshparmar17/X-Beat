@@ -50,7 +50,7 @@ const PlaceOrder = () => {
     }));
 
     if (paymentMethod === "stripe" || paymentMethod === "upi" || paymentMethod === "qr") {
-      // 🔥 PAY VIA STRIPE API (all modes)
+      // 🔥 PAY VIA STRIPE api (all modes)
       try {
         const payload = {
           orderItems: cartItems,
@@ -74,8 +74,8 @@ const PlaceOrder = () => {
         };
 
         const token = localStorage.getItem("token");
-        const API_URL = import.meta.env.VITE_API_URL;
-        const { data } = await axios.post(`${API_URL}/orders/pay`,
+        const api_URL = import.meta.env.VITE_api_URL;
+        const { data } = await axios.post(`${api_URL}/orders/pay`,
           payload,
           {
             headers: {
@@ -113,8 +113,8 @@ const PlaceOrder = () => {
       };
 
       const token = localStorage.getItem("token");
-      const API_URL = import.meta.env.VITE_API_URL;
-      const { data } = await axios.post(`${API_URL}/orders/pay`,
+      const api_URL = import.meta.env.VITE_api_URL;
+      const { data } = await axios.post(`${api_URL}/orders/pay`,
         orderData,
         {
           headers: {

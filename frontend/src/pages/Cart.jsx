@@ -1,7 +1,7 @@
 import { useEffect } from "react";
 import { useSelector, useDispatch } from "react-redux";
 import { updateQuantity, removeFromCart } from "../redux/slices/cartSlice";
-import ProductAPI from "../api/ProductAPI";
+import Productapi from "../api/Productapi";
 import { AiOutlineDelete, AiOutlinePlus, AiOutlineMinus } from "react-icons/ai";
 import { Link } from "react-router-dom";
 
@@ -14,7 +14,7 @@ const Cart = () => {
     const fetchCartProducts = async () => {
       for (const item of cart) {
         // 🔥 THIS WILL SHOW IN NETWORK TAB
-        await ProductAPI.getProductById(item._id);
+        await Productapi.getProductById(item._id);
       }
     };
 

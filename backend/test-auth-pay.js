@@ -5,9 +5,9 @@ import axios from 'axios';
 
 (async () => {
   try {
-    const API_URL = process.env.API_URL || "http://localhost:5000/api";
+    const api_URL = process.env.api_URL || "http://localhost:5000/api";
 
-    const res = await axios.post(`${API_URL}/orders/pay`, {
+    const res = await axios.post(`${api_URL}/orders/pay`, {
       orderItems:[{title:'Test Headphones', qty:1, image:'test.jpg', price:1999, product:'67f1a1234567890abcdef123'}],
       shippingAddress:{address:'Test Street', city:'Test City', postalCode:'110001', country:'India'},
       paymentMethod:'STRIPE',

@@ -136,7 +136,7 @@ router.post('/pay', protect, async (req, res) => {
         return res.status(422).json({ message: 'Card details are required for stripe payment' });
       }
 
-      // Stripe account may not allow raw-card API for test tokens in this simple demo;
+      // Stripe account may not allow raw-card api for test tokens in this simple demo;
       // use Stripe test token to create a charge and still show in dashboard.
       // For production, you must use Stripe Elements / Checkout.
       const testSource = 'tok_visa';
