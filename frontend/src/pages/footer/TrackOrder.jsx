@@ -15,7 +15,7 @@ const TrackOrder = () => {
       setOrder(null);
 
       const { data } = await axios.get(
-        `http://localhost:5000/api/orders/track/${orderId}`
+        `http://localhost:5000/API/orders/track/${orderId}`
       );
 
       setOrder(data);

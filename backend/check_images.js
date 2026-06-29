@@ -3,7 +3,7 @@ import axios from 'axios';
 
 const checkImages = async () => {
     try {
-        const response = await axios.get('http://localhost:5000/api/products');
+        const response = await axios.get('http://localhost:5000/API/products');
         const products = response.data;
         console.log(`Checking ${products.length} products...`);
 

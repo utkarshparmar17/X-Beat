@@ -5,7 +5,7 @@ import { protect, admin } from '../middleware/authMiddleware.js';
 const router = express.Router();
 
 // @desc    Fetch all products
-// @route   GET /api/products
+// @route   GET /API/products
 // @access  Public
 router.get('/', async (req, res) => {
     try {
@@ -17,7 +17,7 @@ router.get('/', async (req, res) => {
 });
 
 // @desc    Fetch single product
-// @route   GET /api/products/:id
+// @route   GET /API/products/:id
 // @access  Public
 router.get('/:id', async (req, res) => {
     try {
@@ -34,7 +34,7 @@ router.get('/:id', async (req, res) => {
 });
 
 // @desc    Create a product
-// @route   POST /api/products
+// @route   POST /API/products
 // @access  Private/Admin
 router.post('/', protect, admin, async (req, res) => {
     try {
@@ -65,7 +65,7 @@ router.post('/', protect, admin, async (req, res) => {
 });
 
 // @desc    Update a product
-// @route   PUT /api/products/:id
+// @route   PUT /API/products/:id
 // @access  Private/Admin
 router.put('/:id', protect, admin, async (req, res) => {
     try {
@@ -100,7 +100,7 @@ router.put('/:id', protect, admin, async (req, res) => {
 });
 
 // @desc    Delete a product
-// @route   DELETE /api/products/:id
+// @route   DELETE /API/products/:id
 // @access  Private/Admin
 router.delete('/:id', protect, admin, async (req, res) => {
     try {

@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import FooterPageLayout from '../components/layout/FooterPageLayout';
-import { registerAffiliate } from '../api/Affiliateapi';
+import { registerAffiliate } from '../API/AffiliateAPI';
 
 const AffiliateSignup = () => {
   const [formData, setFormData] = useState({

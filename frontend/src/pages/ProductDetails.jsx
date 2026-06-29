@@ -3,7 +3,7 @@ import { useParams, Link } from "react-router-dom";
 import { useSelector, useDispatch } from "react-redux";
 import { addToCart } from "../redux/slices/cartSlice";
 import { addToWishlist, removeFromWishlist } from "../redux/slices/wishlistSlice";
-import Productapi from "../api/Productapi";
+import ProductAPI from "../API/ProductAPI";
 import { FaHeart, FaRegHeart } from "react-icons/fa";
 import { AiFillStar, AiOutlineUser } from "react-icons/ai";
 
@@ -26,14 +26,14 @@ const ProductDetails = () => {
         window.scrollTo(0, 0);
 
         // 1️⃣ Fetch product by ObjectId
-        const productData = await Productapi.getProductDetails(productId);
+        const productData = await ProductAPI.getProductDetails(productId);
         if (!productData) return;
 
         setProduct(productData);
         setMainImg(productData.images?.[0]);
 
         // 2️⃣ Fetch related by category
-        const related = await Productapi.getProducts({
+        const related = await ProductAPI.getProducts({
           category: productData.category,
         });
 

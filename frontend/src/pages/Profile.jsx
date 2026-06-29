@@ -20,7 +20,7 @@ function Profile() {
     const fetchRecentOrders = async () => {
       try {
         const token = localStorage.getItem("token");
-        const { data } = await axios.get("http://localhost:5000/api/orders/my-orders", {
+        const { data } = await axios.get("http://localhost:5000/API/orders/my-orders", {
           headers: {
             Authorization: `Bearer ${token}`,
           },

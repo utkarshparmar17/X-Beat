@@ -1,11 +1,11 @@
 import { createSlice, createAsyncThunk } from '@reduxjs/toolkit';
-import productapi from '../../api/Productapi';
+import productAPI from '../../API/ProductAPI';
 
 export const fetchProducts = createAsyncThunk(
     'products/fetchProducts',
     async (filters = {}, { rejectWithValue }) => {
         try {
-            const data = await productapi.getProducts(filters);
+            const data = await productAPI.getProducts(filters);
             return data;
         } catch (err) {
             return rejectWithValue(err.response?.data || 'Failed to fetch products');
@@ -17,7 +17,7 @@ export const fetchProductById = createAsyncThunk(
     'products/fetchProductById',
     async (id, { rejectWithValue }) => {
         try {
-            const data = await productapi.getProductById(id);
+            const data = await productAPI.getProductById(id);
             return data;
         } catch (err) {
             return rejectWithValue(err.response?.data || 'Failed to fetch product');

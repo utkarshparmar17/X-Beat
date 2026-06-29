@@ -1,7 +1,7 @@
 {
     "name": "xbeat-backend",
     "version": "1.0.0",
-    "description": "Backend api for X-Beat",
+    "description": "Backend API for X-Beat",
     "main": "server.js",
     "type": "module",
     "scripts": {

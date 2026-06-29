@@ -8,7 +8,7 @@ import { protect, admin } from '../middleware/authMiddleware.js';
 const router = express.Router();
 
 // @desc    Get analytics data
-// @route   GET /api/analytics
+// @route   GET /API/analytics
 // @access  Private/Admin
 router.get('/', protect, admin, async (req, res) => {
   try {

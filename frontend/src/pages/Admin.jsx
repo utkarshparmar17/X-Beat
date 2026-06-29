@@ -15,7 +15,7 @@ import {
   updateAffiliate,
   deleteAffiliate,
   getAnalytics
-} from '../api/Adminapi';
+} from '../API/AdminAPI';
 
 const Admin = () => {
   const [activeTab, setActiveTab] = useState('dashboard');
@@ -154,7 +154,7 @@ const Admin = () => {
             <button
               key={tab}
               onClick={() => setActiveTab(tab)}
-              className={`px-4 py-2 rounded capitalize ${
+              className={`px-4 py-2 rounded cAPItalize ${
                 activeTab === tab
                   ? 'bg-red-600 text-white'
                   : 'bg-zinc-800 text-gray-300 hover:bg-zinc-700'

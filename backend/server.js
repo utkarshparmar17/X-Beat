@@ -33,14 +33,14 @@ app.use(
 app.use(passport.initialize());
 app.use(passport.session());
 
-app.use('/api/products', productRoutes);
-app.use('/api/orders', orderRoutes);
-app.use('/api/users', userRoutes);
-app.use('/api/affiliates', affiliateRoutes);
-app.use('/api/analytics', analyticsRoutes);
+app.use('/API/products', productRoutes);
+app.use('/API/orders', orderRoutes);
+app.use('/API/users', userRoutes);
+app.use('/API/affiliates', affiliateRoutes);
+app.use('/API/analytics', analyticsRoutes);
 
 app.get('/', (req, res) => {
-  res.send('api is running...');
+  res.send('API is running...');
 });
 
 const PORT = process.env.PORT || 5000;

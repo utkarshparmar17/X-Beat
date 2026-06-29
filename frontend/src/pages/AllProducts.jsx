@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from "react";
-// Import your api file
-import Productapi from "../api/Productapi"; 
+// Import your API file
+import ProductAPI from "../API/ProductAPI"; 
 import { Link } from "react-router-dom";
 import { AiFillStar, AiOutlineFilter, AiOutlineUp, AiOutlineDown } from "react-icons/ai";
 import { useSelector, useDispatch } from "react-redux";
@@ -18,25 +18,25 @@ const AllProducts = () => {
   const [selectedCategories, setSelectedCategories] = useState([]);
   const [priceRange, setPriceRange] = useState([0, 25000]);
 
-  // --- api CALL LOGIC ---
+  // --- API CALL LOGIC ---
   useEffect(() => {
     const fetchProducts = async () => {
       setIsLoading(true);
       
-      // 1. Prepare filter object for the api
+      // 1. Prepare filter object for the API
       const filters = {};
       if (selectedBrands.length > 0) filters.brand = selectedBrands;
       if (selectedCategories.length > 0) filters.category = selectedCategories;
 
-      // 2. Call the Productapi
-      const data = await Productapi.getProducts(filters);
+      // 2. Call the ProductAPI
+      const data = await ProductAPI.getProducts(filters);
       
       // 3. Apply Price Range Filter
       let result = data.filter(p => 
         p.finalPrice >= priceRange[0] && p.finalPrice <= priceRange[1]
       );
       
-      // 4. Apply Sorting to the data received from api
+      // 4. Apply Sorting to the data received from API
       if (sortBy === "Price(Lowest First)") {
         result.sort((a, b) => a.finalPrice - b.finalPrice);
       } else if (sortBy === "Price(Highest First)") {

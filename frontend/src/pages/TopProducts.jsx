@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
 import { IoArrowForward, IoStar } from "react-icons/io5";
-import Productapi from "../api/Productapi";
+import ProductAPI from "../API/ProductAPI";
 import ProductCard from "../components/product/ProductCard.jsx";
 
 const StarRating = ({ rating }) => (
@@ -31,13 +31,13 @@ function TopProducts() {
         setIsDataLoading(true);
 
         // ✅ ONLY top products (matches your network tab)
-        const data = await Productapi.getProducts({
+        const data = await ProductAPI.getProducts({
           
         });
 
         setAllProducts(data || []);
       } catch (err) {
-        console.error("TopProducts api error:", err);
+        console.error("TopProducts API error:", err);
       } finally {
         setIsDataLoading(false);
       }
@@ -51,13 +51,13 @@ function TopProducts() {
     .filter((p) => {
       if (activeCategory === "All") return true;
 
-      const apiCategory = p.category?.toLowerCase();
+      const APICategory = p.category?.toLowerCase();
       const uiCategory = activeCategory.toLowerCase();
 
       // handles: headphones ↔ headphone, earbuds ↔ earbud
       return (
-        apiCategory === uiCategory ||
-        apiCategory === uiCategory.slice(0, )
+        APICategory === uiCategory ||
+        APICategory === uiCategory.slice(0, )
       );
     })
     .slice(0, 11);

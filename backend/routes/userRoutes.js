@@ -134,7 +134,7 @@ router.get(
 // ================= ADMIN ROUTES =================
 
 // @desc    Get all users
-// @route   GET /api/users/admin/all
+// @route   GET /API/users/admin/all
 // @access  Private/Admin
 router.get('/admin/all', protect, admin, async (req, res) => {
   try {
@@ -146,7 +146,7 @@ router.get('/admin/all', protect, admin, async (req, res) => {
 });
 
 // @desc    Delete user
-// @route   DELETE /api/users/admin/:id
+// @route   DELETE /API/users/admin/:id
 // @access  Private/Admin
 router.delete('/admin/:id', protect, admin, async (req, res) => {
   try {
@@ -164,7 +164,7 @@ router.delete('/admin/:id', protect, admin, async (req, res) => {
 });
 
 // @desc    Update user
-// @route   PUT /api/users/admin/:id
+// @route   PUT /API/users/admin/:id
 // @access  Private/Admin
 router.put('/admin/:id', protect, admin, async (req, res) => {
   try {

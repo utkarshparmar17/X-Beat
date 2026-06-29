@@ -12,7 +12,7 @@ const Success = () => {
 
   useEffect(() => {
     // No automatic order creation from /success in the new direct pay flow (avoids duplicate entries).
-    // If you're using /pay (card/upi/qr), Order is already saved in backend at /api/orders/pay.
+    // If you're using /pay (card/upi/qr), Order is already saved in backend at /API/orders/pay.
     setOrderCreated(true);
     const pendingTracking = localStorage.getItem("lastTrackingId");
     if (pendingTracking) {

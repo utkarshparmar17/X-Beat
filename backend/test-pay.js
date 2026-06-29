@@ -1,7 +1,7 @@
 import axios from 'axios';
 (async () => {
   try {
-    const res = await axios.post(`${api_URL}/orders/pay`, {
+    const res = await axios.post(`${API_URL}/orders/pay`, {
       orderItems:[{title:'Test', qty:1, image:'img', price:100, product:'000000000000000000000000'}],
       shippingAddress:{address:'a', city:'c', postalCode:'000000', country:'India'},
 paymentMethod:'COD', // Bypass auth for test

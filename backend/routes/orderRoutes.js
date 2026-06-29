@@ -128,7 +128,7 @@ router.post('/pay', protect, async (req, res) => {
     const amount = Math.round(totalPrice * 100);
 
     if (paymentMethod === 'COD') {
-      return res.status(422).json({ message: 'Use /api/orders for COD orders (stripe payment not required).' });
+      return res.status(422).json({ message: 'Use /API/orders for COD orders (stripe payment not required).' });
     }
 
     if (paymentMethod === 'STRIPE') {
@@ -136,7 +136,7 @@ router.post('/pay', protect, async (req, res) => {
         return res.status(422).json({ message: 'Card details are required for stripe payment' });
       }
 
-      // Stripe account may not allow raw-card api for test tokens in this simple demo;
+      // Stripe account may not allow raw-card API for test tokens in this simple demo;
       // use Stripe test token to create a charge and still show in dashboard.
       // For production, you must use Stripe Elements / Checkout.
       const testSource = 'tok_visa';
@@ -337,7 +337,7 @@ router.get('/track/:id', async (req, res) => {
 // ================= ADMIN ROUTES =================
 
 // @desc    Get all orders
-// @route   GET /api/orders/admin/all
+// @route   GET /API/orders/admin/all
 // @access  Private/Admin
 router.get('/admin/all', protect, admin, async (req, res) => {
   try {
@@ -349,7 +349,7 @@ router.get('/admin/all', protect, admin, async (req, res) => {
 });
 
 // @desc    Update order status
-// @route   PUT /api/orders/admin/:id
+// @route   PUT /API/orders/admin/:id
 // @access  Private/Admin
 router.put('/admin/:id', protect, admin, async (req, res) => {
   try {
@@ -370,7 +370,7 @@ router.put('/admin/:id', protect, admin, async (req, res) => {
 });
 
 // @desc    Delete order
-// @route   DELETE /api/orders/admin/:id
+// @route   DELETE /API/orders/admin/:id
 // @access  Private/Admin
 router.delete('/admin/:id', protect, admin, async (req, res) => {
   try {

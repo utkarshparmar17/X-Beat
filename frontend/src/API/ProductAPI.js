@@ -1,12 +1,12 @@
 import axios from "axios";
 
-const api_URL = import.meta.env.VITE_api_URL;
+const API_URL = import.meta.env.VITE_API_URL;
 
-const Productapi = {
+const ProductAPI = {
   getProducts: async ({ tag, category, id } = {}) => {
     try {
-      console.log("Fetching products from:", `${api_URL}/products`);
-      const { data: products } = await axios.get(`${api_URL}/products`);
+      console.log("Fetching products from:", `${API_URL}/products`);
+      const { data: products } = await axios.get(`${API_URL}/products`);
       console.log("Products received:", products.length);
 
       if (id) {
@@ -30,7 +30,7 @@ const Productapi = {
 
       return filtered;
     } catch (err) {
-      console.error("api GET /products FAILED:", err.message);
+      console.error("API GET /products FAILED:", err.message);
       if (err.response) {
         console.error("Response data:", err.response.data);
         console.error("Response status:", err.response.status);
@@ -43,7 +43,7 @@ const Productapi = {
 
   getProductDetails: async (id) => {
     try {
-      const { data } = await axios.get(`${api_URL}/products/${id}`);
+      const { data } = await axios.get(`${API_URL}/products/${id}`);
       return data;
     } catch (err) {
       console.warn("getProductDetails error:", err);
@@ -53,7 +53,7 @@ const Productapi = {
 
   createOrder: async (orderData) => {
     try {
-      const { data } = await axios.post(`${api_URL}/orders`, orderData);
+      const { data } = await axios.post(`${API_URL}/orders`, orderData);
       return data;
     } catch (error) {
       console.error("createOrder error:", error);
@@ -62,4 +62,4 @@ const Productapi = {
   }
 };
 
-export default Productapi;
+export default ProductAPI;

@@ -2,7 +2,7 @@ import React, { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { useDispatch } from "react-redux";
 import { addToCart } from "../../redux/slices/cartSlice";
-import Productapi from "../../api/Productapi";
+import ProductAPI from "../../API/ProductAPI";
 
 const RelatedProducts = ({ currentProduct }) => {
   const dispatch = useDispatch();
@@ -14,7 +14,7 @@ const RelatedProducts = ({ currentProduct }) => {
 
       try {
         // 🔥 Fetch products from same category
-        const data = await Productapi.getProducts({
+        const data = await ProductAPI.getProducts({
           category: currentProduct.category,
         });
 
@@ -26,7 +26,7 @@ const RelatedProducts = ({ currentProduct }) => {
         console.log("Related products:", filtered);
         setRelated(filtered);
       } catch (err) {
-        console.error("RelatedProducts api error", err);
+        console.error("RelatedProducts API error", err);
       }
     };
 

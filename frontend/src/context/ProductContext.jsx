@@ -1,5 +1,5 @@
 import { createContext, useContext, useState } from "react";
-import productapi from "../api/Productapi";
+import productAPI from "../API/ProductAPI";
 
 export const ProductContext = createContext(null);
 
@@ -46,7 +46,7 @@ export const ProductProvider = ({ children }) => {
   const fetchProducts = async (filters = {}) => {
     try {
       setLoading(true);
-      const data = await productapi.getProducts(filters);
+      const data = await productAPI.getProducts(filters);
       return data || [];
     } catch (err) {
       console.error("Failed to load products", err);
@@ -61,7 +61,7 @@ export const ProductProvider = ({ children }) => {
     if (!id) return null;
     try {
       setLoading(true);
-      return await productapi.getProductById(id);
+      return await productAPI.getProductById(id);
     } catch (err) {
       console.error("Failed to load product", err);
       return null;

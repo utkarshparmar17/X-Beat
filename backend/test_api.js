@@ -3,14 +3,14 @@ import axios from 'axios';
 // Test with the first user's ID from database
 const userId = '69c209e5a8a23c1a60038652';
 
-// We need a token for this user - let's check what a real api call returns
-async function testapi() {
+// We need a token for this user - let's check what a real API call returns
+async function testAPI() {
   try {
     // First, let's check if we can login
-    console.log('🔍 Testing api Connection...\n');
+    console.log('🔍 Testing API Connection...\n');
 
     // Try the debug endpoint (no auth needed initially)
-    const debugRes = await axios.get('http://localhost:5000/api/orders/debug/check', {
+    const debugRes = await axios.get('http://localhost:5000/API/orders/debug/check', {
       headers: {
         Authorization: 'Bearer fake-token'
       }
@@ -37,4 +37,4 @@ async function testapi() {
   process.exit(0);
 }
 
-testapi();
+testAPI();

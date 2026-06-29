@@ -1,6 +1,6 @@
 import React, { useState } from "react";
 import { useNavigate } from "react-router-dom";
-import { signup, googleAuthUrl } from "../api/Authapi";
+import { signup, googleAuthUrl } from "../API/AuthAPI";
 
 function Signup() {
   const navigate = useNavigate();
