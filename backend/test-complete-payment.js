@@ -3,7 +3,9 @@ import axios from 'axios';
 // Use COD endpoint which requires protect but no Stripe - simulates successful order creation (isPaid: false for COD)
 (async () => {
   try {
-    const res = await axios.post('http://localhost:5000/api/orders', {
+    const API_URL = process.env.API_URL || "http://localhost:5000/api";
+    
+    const res = awaitaxios.post(`${API_URL}/orders/pay`, {
       orderItems: [{
         title:'Test Headphones (Stripe Success Demo)', 
         qty: 1, 

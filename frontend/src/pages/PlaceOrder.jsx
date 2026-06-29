@@ -74,8 +74,8 @@ const PlaceOrder = () => {
         };
 
         const token = localStorage.getItem("token");
-        const { data } = await axios.post(
-          "http://localhost:5000/api/orders/pay",
+        const API_URL = import.meta.env.VITE_API_URL;
+        const { data } = await axios.post(`${API_URL}/orders/pay`,
           payload,
           {
             headers: {
@@ -113,8 +113,8 @@ const PlaceOrder = () => {
       };
 
       const token = localStorage.getItem("token");
-      const { data } = await axios.post(
-        "http://localhost:5000/api/orders",
+      const API_URL = import.meta.env.VITE_API_URL;
+      const { data } = await axios.post(`${API_URL}/orders/pay`,
         orderData,
         {
           headers: {
